@@ -203,7 +203,7 @@ function sendUserMessage() {
     input.value = "";
 
     // 1) 챗봇 API 호출
-    fetch("https://dsrs-forrender.onrender.com/chat", {
+    fetch("https://sport-backend.fly.dev/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -224,7 +224,7 @@ function sendUserMessage() {
             // 2) 챗봇이 추천 요청을 했다면
 
             navigator.geolocation.getCurrentPosition(pos => {
-                fetch("https://dsrs-forrender.onrender.com/recommend", {
+                fetch("https://sport-backend.fly.dev/recommend", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
