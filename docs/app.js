@@ -6,6 +6,16 @@ let places; // 장소검색 객체
 let currentMarker = null; // 클릭할 때만 갱신되는 마커
 let currentInfoWindow = null; // 인포윈도우 전역변수 추가
 
+// 고유 유저 ID 생성
+const USER_ID_KEY = "ara_user_id";
+
+let USER_ID = localStorage.getItem(USER_ID_KEY);
+if (!USER_ID) {
+    USER_ID = "user-" + crypto.randomUUID();
+    localStorage.setItem(USER_ID_KEY, USER_ID);
+}
+
+
 
 
 // ------------------------------
@@ -207,7 +217,7 @@ function sendUserMessage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            user_id: "user-001",
+            user_id: USER_ID,
             message: text,
             max_distance_km: null,
             current_address: null
