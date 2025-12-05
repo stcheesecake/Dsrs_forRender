@@ -203,7 +203,7 @@ function sendUserMessage() {
     input.value = "";
 
     // 1) 챗봇 API 호출
-    fetch("http://localhost:8000/chat", {
+    fetch("https://dsrs-forrender.onrender.com/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -224,20 +224,14 @@ function sendUserMessage() {
             // 2) 챗봇이 추천 요청을 했다면
 
             navigator.geolocation.getCurrentPosition(pos => {
-                // 추가
-                const sport = payload.sport ?? "수영";   // 최소한의 안전장치 - 이렇게 되기 전에 무조건 백&챗봇 단에서 최종선정 되어야 함
-                const maxDist = payload.max_distance_km ?? 5;
-
-                fetch("http://localhost:8000/recommend", {
+                fetch("https://dsrs-forrender.onrender.com/recommend", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         user_lat: pos.coords.latitude,
                         user_lng: pos.coords.longitude,
-                        sport : sport,
-                        max_distance_km : maxDist
-//                            sport: chat.backend_payload.sport,
-//                            max_distance_km: chat.backend_payload.max_distance_km
+                        sport : payload.sport,
+                        max_distance_km : payload.max_distance_km
                     })
                 })
                     .then(res => res.json())
