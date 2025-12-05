@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>장애인 체육시설 지도 서비스</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="container">
+
+    <!-- 좌측 추천 목록 영역 -->
+    <aside id="sidebar">
+
+        <!-- 챗봇 패널 -->
+        <div id="chat-panel" class="hidden">
+            <h2 class="chat-title">Ara</h2>
+
+            <!-- 대화 로그 -->
+            <div id="chat-messages" class="chat-messages">
+                <!-- 예시 초기 안내 문구 -->
+            </div>
+
+            <!-- 입력창 -->
+            <div class="chat-input-area">
+                <input id="chat-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="메시지를 입력하세요..." />          <button id="chat-send-btn">전송</button>
+            </div>
+        </div>
+        <!-- 추천 목록 -->
+        <h2 id="sidebar-title">추천 체육시설</h2>
+        <ul id="facility-list">
+            <!-- JS에서 시설 목록을 여기에 추가 -->
+        </ul>
+
+        <!-- 시설 상세 정보 패널 -->
+        <div id="detail-panel" class="hidden">
+            <button id="btn-back" class="back-btn">← 목록으로</button>
+
+            <h3 id="detail-name"></h3>
+            <p id="detail-address"></p>
+            <p id="detail-type"></p>
+            <p id="detail-extra"></p>
+
+            <button id="btn-route" class="route-btn hidden">
+                길찾기 (카카오맵)
+            </button>
+        </div>
+    </aside>
+
+    <!-- 지도 영역 -->
+    <main id="map"></main>
+
+</div>
+
+<!-- 카카오맵 API (나중에 KEY 바꿔 넣어야 함) -->
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=01b8e0d4d0f1ba86308c370cf3f2b691&libraries=services"></script>
+<script src="app.js"></script>
+</body>
+</html>

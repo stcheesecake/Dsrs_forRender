@@ -1,0 +1,175 @@
+/* 전체 화면을 좌측 패널 + 우측 지도 형태로 배치 */
+#container {
+    display: flex;
+    height: 100vh;
+  }
+
+  /* 좌측 추천 시설 목록 */
+/* 전체 배경 */
+#sidebar {
+    background: #f5f9ff;   /* ✨ 연파랑 파스텔 톤 */
+    height: 100vh;
+    width: 300px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 상단 헤더 */
+
+  #sidebar h2 {
+    margin-bottom: 10px;
+  }
+
+  /* 우측 지도 영역 */
+  #map {
+    flex: 1;
+    height: 100vh;   /* ← 필요 */
+  }
+  .facility-item {
+    padding: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+  }
+
+  .facility-item:hover {
+    background-color: #eee;
+  }
+  .hidden {
+    display: none;
+  }
+
+  #detail-panel {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f1f1f1;
+    border-radius: 5px;
+  }
+  .route-btn {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+
+  .route-btn:hover {
+    background-color: #357ab7;
+  }
+
+  .hidden {
+    display: none;
+  }
+  .back-btn {
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+    background-color: #ddd;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .back-btn:hover {
+    background-color: #ccc;
+  }
+  /* 챗봇 패널 */
+  #chat-panel {
+    background: #f5faff;                 /* 부드러운 파스텔 블루 배경 */
+    padding: 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;                     /* 내부만 스크롤되도록 */
+    height: 70%;                    /* 적당히 크게 */
+}
+
+  /* 대화 로그 영역 */
+  .chat-messages {
+
+    flex: 1;                     /* ★ 채팅 내용 영역이 패널을 꽉 채움 */
+    overflow-y: auto;
+    background: #f5faff;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* 메시지 기본 스타일 */
+.msg {
+    padding: 10px 14px;
+    margin: 12px 0;                /* 메시지 간격 확대 */
+    border-radius: 12px;
+    max-width: 80%;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* 사용자 말풍선 */
+.msg.user {
+    background: #d7e8ff;                 /* 파스텔 블루 말풍선 */
+    align-self: flex-end;
+    padding: 10px 14px;
+    border-radius: 16px 16px 0 16px;     /* 말풍선 형태 */
+    margin: 12px 0;
+    max-width: 80%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+/* 챗봇 말풍선 */
+.msg.bot {
+    background: #ffffff;                 /* 하얀 말풍선 (깔끔) */
+    align-self: flex-start;
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 0;     /* 말풍선 형태 */
+    margin: 12px 0;
+    max-width: 80%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+  /* 입력 영역 */
+  .chat-input-area {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: #f0f6ff;                 /* 파스텔 블루 배경 */
+    border-top: 1px solid #d6e6ff;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #bcd4ff;           /* 부드러운 파랑 테두리 */
+    background: white;
+}
+
+#chat-send-btn {
+    padding: 10px 14px;
+    border: none;
+    background: #1e90ff;                 /* Ara 메인 컬러 */
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+#chat-send-btn:hover {
+    background: #1877cc;                 /* hover 시 조금 더 진하게 */
+}
+
+  .chat-title {
+    background: #1e90ff;                 /* Ara 메인 블루 */
+    color: white;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.5px;
+}

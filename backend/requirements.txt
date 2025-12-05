@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+pandas
+numpy
+requests
+scikit-learn
+tqdm
+openai
+langchain-openai
+langchain-text-splitters
+langgraph
+typing_extensions
+python-multipart
